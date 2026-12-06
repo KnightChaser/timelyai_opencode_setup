@@ -1,0 +1,37 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "providers": {
+        "timely": {
+            "name": "Timely AI / OpenAI",
+            "package": "@opencode/ai/providers/openai-compatible/responses",
+            "settings": {
+                "baseURL": "https://hello.timelyai.io/api/v2/chat/direct/openai/v1",
+                "apiKey": "{file:~/.secrets/timely-api-key}"
+            },
+            "models": {
+                "gpt-6.1-sol": { "name": "GPT-6.1 Sol (Timely)" },
+                "gpt-5.6-sol": { "name": "GPT-5.6 Sol (Timely)" },
+                "gpt-5.5": { "name": "GPT-5.5 (Timely)" },
+                "gpt-5.5-pro": { "name": "GPT-5.5 Pro (Timely)" },
+                "gpt-5.3-codex": { "name": "GPT-5.3 Codex (Timely)" },
+                "gpt-5.4-mini": { "name": "GPT-5.4 Mini (Timely)" }
+            }
+        },
+        "timely-claude": {
+            "name": "Timely AI / Anthropic",
+            "package": "@opencode/ai/providers/anthropic-compatible",
+            "settings": {
+                "baseURL": "https://hello.timelyai.io/api/v2/chat/direct/anthropic/v1",
+                "apiKey": "{file:~/.secrets/timely-api-key}"
+            },
+            "models": {
+                "claude-opus-5-5": { "name": "Claude Opus 5.5 (Timely)" },
+                "claude-opus-5": { "name": "Claude Opus 5 (Timely)" },
+                "claude-sonnet-5-5": { "name": "Claude Sonnet 5.5 (Timely)" },
+                "claude-sonnet-4-6": { "name": "Claude Sonnet 4.6 (Timely)" },
+                "claude-haiku-4-5": { "name": "Claude Haiku 4.5 (Timely)" }
+            }
+        }
+    },
+    "model": "timely/gpt-5.6-sol"
+}
