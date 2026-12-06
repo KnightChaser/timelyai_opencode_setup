@@ -94,4 +94,32 @@ try {
             Write-Host 'Cancelled. No key file changes.'
             return
         }
+    }
 
+    [void][IO.Directory]::CreateDirectory($keyDir)
+    # Stage on the same volume, then replace/move. Never truncate the old key first.
+    $tempPath = Join-Path $keyDir ('.timely-key-' + [Guid]::NewGuid().ToString('N') + '.tmp')
+    [IO.File]::WriteAllText($tempPath, $key, [Text.UTF8Encoding]::new($false))
+    if ($hadKey) {
+        [IO.File]::Replace($tempPath, $keyPath, [NullString]::Value)
+    } else {
+        # Move fails if another process created the destination after our initial check.
+        [IO.File]::Move($tempPath, $keyPath)
+    }
+    Write-Host "Validated key saved to $keyPath" -ForegroundColor Green
+    Write-Host 'Fully restart OpenCode to reload the key.'
+} catch {
+    # All explicit error strings above are safe, but underlying exceptions are not.
+    Write-Warning 'Setup failed. The existing key was not intentionally modified before validation.'
+    Write-Warning 'Check the messages above, key format, network connectivity and file permissions.'
+    exit 1
+} finally {
+    if ($tempPath -and (Test-Path -LiteralPath $tempPath)) {
+        Remove-Item -LiteralPath $tempPath -Force -ErrorAction SilentlyContinue
+    }
+    if ($ptr -ne [IntPtr]::Zero) {
+        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr)
+    }
+    if ($secureKey) { $secureKey.Dispose() }
+    $key = $null
+}
