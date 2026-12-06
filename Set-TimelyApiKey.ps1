@@ -1,6 +1,3 @@
-
-    
-  
 #Requires -Version 5.1
 # Validate a Timely API key before creating or replacing the local key file.
 [CmdletBinding()]
